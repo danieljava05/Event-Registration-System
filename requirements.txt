@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pymysql
+sqlalchemy
+aiomysql
+passlib
+passlib[argon2]
+pyjwt
+
