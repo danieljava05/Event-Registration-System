@@ -5,14 +5,16 @@ from fastapi import Depends,status
 from src.db.database import get_db
 from src.schemas.userSchema import userResponse,createUser,updateUser
 from typing import List
+from src.dependencies.security import AccessTokenBearer
 
-
-
+access_token_bearer = AccessTokenBearer()
 userService = userServ.UserService()
 userRouter = APIRouter(tags=["User"])
 
 @userRouter.get("/", response_model=List[userResponse], status_code=status.HTTP_200_OK)
-async def get_all(db: AsyncSession = Depends(get_db)):
+async def get_all(db: AsyncSession = Depends(get_db),
+                user_details= Depends(access_token_bearer)):
+    
     return await userService.get_all_user(db)
 
 @userRouter.get("/{id}",response_model=userResponse, status_code=status.HTTP_200_OK)

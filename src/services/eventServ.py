@@ -4,6 +4,7 @@ from src.schemas.eventSchema import eventCreate, updateEvent
 from src.repository.eventRepo import eventrep
 from src.models import Model
 from fastapi.responses import JSONResponse
+from datetime import datetime
 
 
 class EventService:
@@ -52,9 +53,8 @@ class EventService:
                 status_code = status.HTTP_302_FOUND,
                 detail= "Title already exists, IT must be unique"
             )
-    
-        new_event = Model.event(**event_obj.model_dump())
-
+        data_dict = event_obj.model_dump()
+        new_event = Model.event(**data_dict)
         await self.repo.save(db, new_event)
         get_recently_event = await self.get_event_by_id(new_event.id,db)
         return get_recently_event

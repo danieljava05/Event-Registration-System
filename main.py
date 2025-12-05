@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 from src.routes.reg import router
 from src.routes.user import userRouter
+from src.routes.auth import authRouter
 
 
 @asynccontextmanager
@@ -32,11 +33,13 @@ app = FastAPI(
 app.include_router(eventRouter , prefix=f"/api/{version}/event")
 app.include_router(router, prefix=f"/api/{version}/registration")
 app.include_router(userRouter,prefix=f"/api/{version}/user")
+app.include_router(authRouter,prefix=f"/api/{version}/auth")
+
 
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],       # or ["http://localhost:5173"]
+    allow_origins=["*"],      
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

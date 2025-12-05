@@ -4,7 +4,7 @@ from typing import List, Optional
 from src.db.database import Base
 from sqlalchemy.orm import Mapped,mapped_column
 from sqlalchemy.orm import relationship
-from sqlalchemy import ForeignKey, Integer,String,func,DateTime,Text, Enum
+from sqlalchemy import ForeignKey, Integer,String,func,DateTime,Text, Enum,Date
 
 class StatusEnum(str, enum.Enum):
     registered = "registered"
