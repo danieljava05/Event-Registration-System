@@ -14,7 +14,7 @@ userRouter = APIRouter(tags=["User"])
 @userRouter.get("/", response_model=List[userResponse], status_code=status.HTTP_200_OK)
 async def get_all(db: AsyncSession = Depends(get_db),
                 user_details= Depends(access_token_bearer)):
-    
+    print(user_details["user"]["email"])
     return await userService.get_all_user(db)
 
 @userRouter.get("/{id}",response_model=userResponse, status_code=status.HTTP_200_OK)

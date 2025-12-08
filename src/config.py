@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     EXPIRY_SECONDS : int
     REFRESH_EXPIRY_SECONDS : int
     JWT_ALGORITHM : str
+    REDIS_HOST : str
+    REDIS_PORT : int
 
     model_config = SettingsConfigDict(
         env_file="src/.env",

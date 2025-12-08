@@ -25,7 +25,7 @@ async def get_event_by_title(title : str , db: AsyncSession = Depends(get_db)):
     return await service.get_event_by_title(title, db)
 
 @eventRouter.post("/createEvent",response_model=eventResponse , status_code= status.HTTP_200_OK)
-async def create_event(newEvent :updateEvent , db : AsyncSession = Depends(get_db)):
+async def create_event(newEvent :eventCreate , db : AsyncSession = Depends(get_db)):
     return await service.create_event(newEvent , db)
 
 @eventRouter.put("/update/{id}",response_model= eventResponse, status_code = status.HTTP_200_OK)

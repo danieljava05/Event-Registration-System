@@ -2,16 +2,20 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.db.database import get_db
 from src.schemas.regSchema import regCreate, regResponse,StatusUpdatePayload
-from src.models.Model import StatusEnum
 from src.services.regService import registration
+from src.dependencies.security import AccessTokenBearer
+
 
 router = APIRouter(tags=["Registration"])
 service = registration()
+access_token_bearer = AccessTokenBearer()
 
 
-@router.post("/", response_model=regResponse, status_code=status.HTTP_201_CREATED)
-async def create_registration(payload: regCreate, db: AsyncSession = Depends(get_db)):
-    return await service.create_reg(payload,6, db)
+@router.post("/create_registration", response_model=regResponse, status_code=status.HTTP_201_CREATED)
+async def create_registration(payload: regCreate, db: AsyncSession = Depends(get_db),user_details = Depends(access_token_bearer)):
+    print(user_details["user"]["id"])
+    user_id = user_details["user"]["id"]
+    return await service.create_reg(payload,user_id, db)
 
 
 @router.get("/", response_model=list[regResponse])

@@ -5,7 +5,7 @@ from src.utils.hashing import hash
 from fastapi.exceptions import HTTPException
 from fastapi import status 
 from src.dependencies.userToken import create_access_token
-from datetime import timedelta
+from datetime import timedelta,datetime
 from src.config import Config
 from fastapi.responses import JSONResponse
 
@@ -48,6 +48,22 @@ class authService:
                 )
             raise HTTPException(
                     status_code= status.HTTP_403_FORBIDDEN,
-                    detail= "Invalid credendetials"
+                    detail= "Invalid email or password"
                 )
-            
+        
+    async def get_access_token(self,token_details : dict):
+        expiry_timestamp = token_details["exp"]
+
+        if datetime.fromtimestamp(expiry_timestamp) > datetime.now():
+                new_access_token = create_access_token(
+                    userData= token_details["user"]
+                )
+                return JSONResponse(
+                    content={
+                        "access_token" : new_access_token
+                    }
+                )
+        raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail= "Invalid or expired refresh token"
+        )
